@@ -134,6 +134,7 @@ Curated by the team at [SmartQHSE](https://www.smartqhse.com) — the AI-powered
 - [HSE UK Vibration Calculator](https://www.hse.gov.uk/vibration/hav/vibrationcalc.htm) — HAV / WBV exposure calculator.
 - [ACGIH Heat Stress Calculator](https://www.acgih.org) — WBGT-based heat stress assessment.
 - [CCOHS Heat Stress Calculator](https://www.ccohs.ca/oshanswers/phys_agents/heat/heat_health.html) — Canadian heat stress guidance.
+- [Daily Safety Moment MAD Calculator](https://dailysafetymoment.com/tools/mad-calculator) — OSHA 1910.269 minimum approach distance by voltage, altitude-corrected, in feet and meters. Free, no signup.
 - [OSHA Heat Illness Prevention](https://www.osha.gov/heat-exposure) — Heat index resources.
 
 ---

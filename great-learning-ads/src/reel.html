@@ -1,0 +1,363 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Great Learning Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF6E9; --navy: #1F2A44; --coral: #FF6B5B; --sun: #FFC83D;
+    --teal: #22A699; --sky: #5DB7E8; --lilac: #A78BFA; --mint: #CFF1E4; --ink: #33415C;
+  }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Nunito, sans-serif; color: var(--navy);
+    background:
+      radial-gradient(circle at 15% 85%, rgba(255,200,61,.30) 0 220px, transparent 221px),
+      radial-gradient(circle at 92% 62%, rgba(93,183,232,.22) 0 260px, transparent 261px),
+      radial-gradient(circle at 85% 8%, rgba(255,107,91,.16) 0 200px, transparent 201px),
+      var(--cream);
+  }
+  .abs { position: absolute; }
+  .dots { inset: 0; background-image: radial-gradient(rgba(31,42,68,.07) 2.5px, transparent 3px); background-size: 44px 44px; }
+
+  /* brand pill + captions (kept inside the Reels safe zone: y 280-1250, x 60-920) */
+  #brand { left: 60px; top: 280px; display: flex; align-items: center; gap: 14px; font-family: Fredoka; font-weight: 600;
+           font-size: 34px; background: #fff; border-radius: 999px; padding: 12px 26px 12px 14px; box-shadow: 0 6px 0 rgba(31,42,68,.08); }
+  #brand .logo { width: 52px; height: 52px; border-radius: 50%; background: var(--coral); display: grid; place-items: center;
+                 color: #fff; font-size: 30px; font-weight: 700; }
+  .cap { left: 60px; width: 860px; top: 380px; font-family: Fredoka; font-weight: 600; font-size: 60px; line-height: 1.14;
+         background: #fff; border-radius: 36px; padding: 34px 40px; box-sizing: border-box;
+         box-shadow: 0 10px 0 rgba(31,42,68,.10); opacity: 0; }
+  .cap .w { display: inline-block; opacity: 0; transform: translateY(18px); margin-right: .22em; }
+  .cap .hl { color: var(--coral); }
+  .cap .hl2 { color: var(--teal); }
+
+  /* worksheets */
+  .sheet { width: 600px; height: 780px; background: #fff; border-radius: 22px; box-shadow: 0 24px 50px rgba(31,42,68,.18);
+           overflow: hidden; transform-origin: 50% 50%; }
+  .gloss { inset: 0; border-radius: 22px; pointer-events: none; opacity: 0;
+           box-shadow: inset 0 0 0 10px rgba(180,225,255,.55); }
+  .shine { top: -20%; left: -60%; width: 40%; height: 140%; transform: rotate(18deg);
+           background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); opacity: 0; }
+  .tag { font-family: Fredoka; font-weight: 600; font-size: 40px; background: var(--navy); color: #fff; border-radius: 999px;
+         padding: 16px 30px; display: flex; gap: 14px; align-items: center; opacity: 0; box-shadow: 0 8px 0 rgba(0,0,0,.12); white-space: nowrap; }
+
+  /* download / printer / binder */
+  .card { background: #fff; border-radius: 30px; box-shadow: 0 16px 40px rgba(31,42,68,.16); }
+  .bar { height: 26px; border-radius: 999px; background: #EEF1F6; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--sky)); border-radius: 999px; }
+  .chip { font-family: Fredoka; font-weight: 600; font-size: 38px; border-radius: 999px; padding: 14px 28px; background: var(--sun); color: var(--navy); white-space: nowrap; }
+
+  /* phone + shop grid (generic shop UI, brand-styled) */
+  .phone { width: 600px; height: 1080px; border-radius: 70px; background: var(--navy); padding: 22px; box-sizing: border-box;
+           box-shadow: 0 30px 60px rgba(31,42,68,.30); }
+  .screen { width: 100%; height: 100%; border-radius: 50px; background: #FAFAFA; overflow: hidden; position: relative; }
+  .shophead { position: absolute; left: 0; right: 0; top: 0; height: 190px; background: #fff; z-index: 2;
+              border-bottom: 2px solid #eee; display: flex; align-items: center; gap: 18px; padding: 40px 28px 0; box-sizing: border-box; }
+  .shophead .av { width: 84px; height: 84px; border-radius: 50%; background: var(--coral); color: #fff; font-family: Fredoka;
+                  font-weight: 700; font-size: 44px; display: grid; place-items: center; flex: none; }
+  .grid { position: absolute; left: 22px; right: 22px; top: 210px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .item { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+  .thumb { height: 230px; display: grid; place-items: center; font-family: Fredoka; font-weight: 700; font-size: 78px; color: #fff; }
+  .meta { padding: 14px 16px 18px; font-size: 25px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+  .meta small { display: block; margin-top: 8px; font-size: 21px; color: #7A8599; font-weight: 700; }
+  .coupon { font-family: Fredoka; font-weight: 700; color: var(--navy); background: var(--sun); border-radius: 30px; padding: 28px 44px;
+            border: 6px dashed var(--navy); text-align: center; opacity: 0; box-shadow: 0 16px 0 rgba(31,42,68,.15); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs dots"></div>
+
+  <!-- ===== Scene 1-2: worksheets ===== -->
+  <div id="sheets" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <!-- back sheet C: counting grid -->
+    <div id="sheetC" class="abs sheet" style="left:240px;top:760px">
+      <svg width="600" height="780" viewBox="0 0 600 780">
+        <rect width="600" height="120" fill="#5DB7E8"/>
+        <text x="300" y="80" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="#fff">Count to 10!</text>
+        <g font-family="Fredoka" font-weight="700" font-size="54" text-anchor="middle">
+          <g id="numgrid"></g>
+        </g>
+      </svg>
+    </div>
+    <!-- back sheet B: shapes & colors -->
+    <div id="sheetB" class="abs sheet" style="left:240px;top:760px">
+      <svg width="600" height="780" viewBox="0 0 600 780">
+        <rect width="600" height="120" fill="#22A699"/>
+        <text x="300" y="80" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="#fff">Shapes &amp; Colors</text>
+        <circle cx="160" cy="260" r="80" fill="#FFC83D"/><circle cx="160" cy="260" r="80" fill="none" stroke="#1F2A44" stroke-width="6"/>
+        <polygon points="440,180 530,340 350,340" fill="#FF6B5B" stroke="#1F2A44" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="85" y="420" width="150" height="150" rx="16" fill="#A78BFA" stroke="#1F2A44" stroke-width="6"/>
+        <path d="M440 410 l30 62 68 8 -50 46 13 67 -61 -33 -61 33 13 -67 -50 -46 68 -8z" fill="#5DB7E8" stroke="#1F2A44" stroke-width="6" stroke-linejoin="round"/>
+        <text x="300" y="690" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="34" fill="#7A8599">Match each shape to its color</text>
+      </svg>
+    </div>
+    <!-- front sheet A: trace & count -->
+    <div id="sheetA" class="abs sheet" style="left:240px;top:760px">
+      <svg id="svgA" width="600" height="780" viewBox="0 0 600 780">
+        <rect width="600" height="120" fill="#FF6B5B"/>
+        <text x="300" y="80" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="#fff">Trace &amp; Count!</text>
+        <text x="40" y="180" font-family="Nunito" font-weight="800" font-size="28" fill="#9AA3B5">Name: ____________________</text>
+        <!-- guide lines -->
+        <g stroke="#D9DEE8" stroke-width="3"><line x1="30" y1="230" x2="570" y2="230"/><line x1="30" y1="330" x2="570" y2="330" stroke-dasharray="14 12"/><line x1="30" y1="430" x2="570" y2="430"/></g>
+        <!-- dotted letters -->
+        <path id="dotA" d="M70 425 L135 235 L200 425 M95 355 L175 355" fill="none" stroke="#B5BDCC" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 20"/>
+        <path id="traceA" d="M70 425 L135 235 L200 425 M95 355 L175 355" fill="none" stroke="#22A699" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <text x="315" y="425" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="250" fill="none" stroke="#B5BDCC" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 20">B</text>
+        <text x="480" y="425" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="250" fill="none" stroke="#B5BDCC" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 20">C</text>
+        <!-- counting row -->
+        <text x="40" y="520" font-family="Nunito" font-weight="800" font-size="34" fill="#1F2A44">How many apples?</text>
+        <g id="apples"></g>
+        <rect x="470" y="560" width="96" height="96" rx="18" fill="none" stroke="#1F2A44" stroke-width="6"/>
+        <text id="ans" x="518" y="634" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="70" fill="#22A699" opacity="0">4</text>
+        <!-- stars footer -->
+        <g fill="#FFC83D"><circle cx="200" cy="730" r="12"/><circle cx="300" cy="730" r="12"/><circle cx="400" cy="730" r="12"/></g>
+      </svg>
+      <div class="abs gloss" id="glossA"></div>
+      <div class="abs shine" id="shineA"></div>
+    </div>
+    <!-- crayon -->
+    <svg id="crayon" class="abs" width="80" height="300" viewBox="0 0 80 300" style="left:0;top:0;transform-origin:40px 0px">
+      <polygon points="40,0 62,50 18,50" fill="#22A699"/>
+      <polygon points="40,0 48,18 32,18" fill="#13756C"/>
+      <rect x="18" y="50" width="44" height="240" rx="8" fill="#22A699"/>
+      <rect x="18" y="90" width="44" height="18" fill="#13756C"/><rect x="18" y="230" width="44" height="18" fill="#13756C"/>
+      <rect x="26" y="120" width="28" height="90" rx="6" fill="#fff" opacity=".9"/>
+    </svg>
+  </div>
+
+  <!-- callout tags (scene 2) -->
+  <div id="tag1" class="abs tag" style="left:60px;top:790px">🎨 Bright, kid-friendly colors</div>
+  <div id="tag2" class="abs tag" style="left:60px;top:885px">🧩 Clear, simple layouts</div>
+  <div id="tag3" class="abs tag" style="left:60px;top:980px">✨ Laminate &amp; reuse</div>
+
+  <!-- ===== Scene 3: download, print, binder ===== -->
+  <div id="dl" class="abs card" style="left:120px;top:760px;width:780px;height:250px;opacity:0">
+    <div style="position:absolute;left:36px;top:40px;width:110px;height:140px;border-radius:16px;background:#FF6B5B;color:#fff;font-family:Fredoka;font-weight:700;font-size:40px;display:grid;place-items:center">PDF</div>
+    <div style="position:absolute;left:180px;top:44px;font-weight:900;font-size:36px">alphabet-trace-pack.pdf</div>
+    <div id="dlStatus" style="position:absolute;left:180px;top:96px;font-weight:800;font-size:30px;color:#7A8599">Downloading…</div>
+    <div class="bar" style="position:absolute;left:180px;right:40px;top:160px"><div id="dlBar"></div></div>
+  </div>
+  <div id="timer" class="abs chip" style="left:120px;top:1030px;opacity:0">⏱ Print-ready in 2 min</div>
+
+  <div id="printer" class="abs" style="left:290px;top:1140px;width:500px;height:420px;opacity:0">
+    <div id="outPaper" class="abs" style="left:90px;top:200px;width:320px;height:0;overflow:hidden;z-index:1">
+      <div style="width:320px;height:416px;background:#fff;border-radius:0 0 10px 10px;box-shadow:0 10px 20px rgba(0,0,0,.12)">
+        <div style="height:64px;background:#FF6B5B"></div>
+        <div style="padding:18px 22px;font-family:Fredoka;font-weight:600;font-size:96px;color:#B5BDCC;letter-spacing:10px">ABC</div>
+      </div>
+    </div>
+    <svg class="abs" style="left:0;top:0;z-index:2" width="500" height="240" viewBox="0 0 500 240">
+      <rect x="110" y="0" width="280" height="70" rx="10" fill="#fff" stroke="#D9DEE8" stroke-width="4"/>
+      <rect x="20" y="50" width="460" height="170" rx="36" fill="#33415C"/>
+      <rect x="20" y="50" width="460" height="40" rx="20" fill="#475571"/>
+      <rect x="80" y="180" width="340" height="22" rx="11" fill="#1F2A44"/>
+      <circle cx="420" cy="120" r="14" fill="#22A699"/><circle cx="380" cy="120" r="14" fill="#FFC83D"/>
+    </svg>
+  </div>
+
+  <div id="binder" class="abs" style="left:1100px;top:1040px;width:560px;height:700px">
+    <div class="abs" style="left:0;top:0;width:560px;height:700px;border-radius:34px;background:#22A699;box-shadow:0 20px 40px rgba(31,42,68,.2)"></div>
+    <div class="abs" style="left:60px;top:30px;width:470px;height:640px;border-radius:14px;background:#F4F6FA"></div>
+    <div id="binPaper" class="abs" style="left:620px;top:44px;width:440px;height:612px;background:#fff;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.12);overflow:hidden">
+      <div style="height:90px;background:#FF6B5B"></div>
+      <div style="padding:26px 40px;font-family:Fredoka;font-weight:600;font-size:150px;color:#B5BDCC;letter-spacing:8px;line-height:1">ABC</div>
+      <div style="margin:40px 40px 0;height:14px;border-radius:7px;background:#EEF1F6"></div>
+      <div style="margin:24px 40px 0;height:14px;border-radius:7px;background:#EEF1F6;width:60%"></div>
+    </div>
+    <svg class="abs" style="left:30px;top:0" width="80" height="700" viewBox="0 0 80 700">
+      <g fill="none" stroke="#C8CED9" stroke-width="14"><ellipse cx="40" cy="170" rx="26" ry="34"/><ellipse cx="40" cy="350" rx="26" ry="34"/><ellipse cx="40" cy="530" rx="26" ry="34"/></g>
+    </svg>
+    <div id="check" class="abs" style="left:430px;top:-40px;width:130px;height:130px;border-radius:50%;background:#FFC83D;display:grid;place-items:center;font-size:76px;font-weight:900;color:#1F2A44;opacity:0;transform:scale(0)">✓</div>
+  </div>
+
+  <!-- ===== Scene 4: shop scroll + CTA ===== -->
+  <div id="phone" class="abs phone" style="left:240px;top:1950px">
+    <div class="screen">
+      <div class="shophead">
+        <div class="av">G</div>
+        <div><div style="font-family:Fredoka;font-weight:600;font-size:38px">Great Learning Inc</div>
+             <div style="font-size:24px;font-weight:800;color:#7A8599">Printable learning · Instant download</div></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  <div id="coupon" class="abs coupon" style="left:150px;top:920px;width:720px;box-sizing:border-box">
+    <div style="font-size:44px">USE CODE</div>
+    <div style="font-size:150px;line-height:1;letter-spacing:6px">FB10</div>
+    <div style="font-size:52px">for 10% off</div>
+  </div>
+  <div id="bio" class="abs" style="left:60px;top:930px;width:860px;opacity:0;text-align:center;background:rgba(255,246,233,.92);border-radius:40px;padding:50px 0 54px">
+    <div style="display:inline-block;font-family:Fredoka;font-weight:700;font-size:64px;color:#fff;background:var(--coral);border-radius:999px;padding:24px 56px;box-shadow:0 12px 0 rgba(31,42,68,.15)">👆 Link in bio</div>
+    <div style="margin-top:34px;font-family:Fredoka;font-weight:600;font-size:46px">Shop the full collection on Etsy</div>
+  </div>
+
+  <!-- captions + brand on top -->
+  <div id="brand" class="abs"><div class="logo">G</div>Great Learning Inc</div>
+  <div id="cap1" class="abs cap"></div>
+  <div id="cap2" class="abs cap"></div>
+  <div id="cap3" class="abs cap"></div>
+  <div id="cap4" class="abs cap"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// ---- static content ----
+const CAPS = [
+  ["Looking for <span class=hl>screen-free learning</span> that actually holds their attention?", 0, 3],
+  ["Meet Great Learning Inc—<span class=hl2>hands-on printables</span> designed to make learning <span class=hl>feel like play.</span>", 3, 10],
+  ["No waiting on shipping. Download the PDF <span class=hl2>instantly</span> and print at home in <span class=hl>2 minutes.</span>", 10, 17],
+  ["Tap the <span class=hl>link in our bio</span> to shop the full collection on Etsy—use code <span class=hl2>FB10</span> for 10% off.", 17, 23.2],
+];
+CAPS.forEach(([html], i) => {
+  const el = $("cap" + (i + 1));
+  // split into words while keeping highlight spans intact
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  const out = [];
+  tmp.childNodes.forEach(n => {
+    if (n.nodeType === 3) n.textContent.split(/\s+/).filter(Boolean).forEach(w => out.push(`<span class="w">${w}</span>`));
+    else n.textContent.split(/\s+/).filter(Boolean).forEach(w => out.push(`<span class="w ${n.className}">${w}</span>`));
+  });
+  el.innerHTML = out.join("");
+});
+
+// apples
+const ap = $("apples");
+for (let i = 0; i < 4; i++) {
+  const x = 75 + i * 98;
+  ap.insertAdjacentHTML("beforeend",
+    `<g transform="translate(${x},610)"><circle r="36" fill="#FF6B5B"/><circle cx="-12" cy="-12" r="9" fill="#fff" opacity=".5"/>
+     <rect x="-3" y="-52" width="6" height="18" rx="3" fill="#6B4F2A"/><ellipse cx="14" cy="-44" rx="14" ry="7" fill="#22A699"/></g>`);
+}
+// number grid on sheet C
+const ng = $("numgrid"); const cols = ["#FF6B5B", "#FFC83D", "#22A699", "#5DB7E8", "#A78BFA"];
+for (let i = 0; i < 10; i++) {
+  const x = 110 + (i % 5) * 95, y = 250 + Math.floor(i / 5) * 160;
+  ng.insertAdjacentHTML("beforeend", `<rect x="${x - 40}" y="${y - 60}" width="80" height="100" rx="16" fill="${cols[i % 5]}" opacity=".18"/>
+    <text x="${x}" y="${y + 14}" fill="${cols[i % 5]}">${i + 1}</text>`);
+}
+// shop listings (generic grid)
+const ITEMS = [
+  ["ABC", "#FF6B5B", "Alphabet Tracing Pack"], ["123", "#22A699", "Counting Fun 1–20"],
+  ["▲●■", "#5DB7E8", "Shapes & Colors Busy Book"], ["🕒", "#A78BFA", "Learn to Tell Time Set"],
+  ["Aa", "#FFC83D", "Sight Word Games"], ["🧩", "#FF6B5B", "Logic Puzzles for Kids"],
+  ["✂️", "#22A699", "Scissor Skills Practice"], ["🌱", "#5DB7E8", "Nature Scavenger Hunt"],
+  ["+ −", "#A78BFA", "Math Facts Mini Games"], ["🎨", "#FFC83D", "Color by Number Pack"],
+  ["🔤", "#FF6B5B", "Phonics Flip Cards"], ["📅", "#22A699", "Daily Routine Chart"],
+];
+$("grid").innerHTML = ITEMS.map(([g, c, n]) =>
+  `<div class="item"><div class="thumb" style="background:${c}">${g}</div><div class="meta">${n}<small>Digital download · PDF</small></div></div>`).join("");
+
+const pathA = $("traceA");
+const sheetAEl = $("sheetA");
+
+function setCap(i, t) {
+  const [, a, b] = CAPS[i]; const el = $("cap" + (i + 1));
+  const inP = prog(t, a, a + .35), outP = prog(t, b - .25, b);
+  const vis = t >= a && t < b + .01;
+  el.style.opacity = vis ? (inP * (1 - outP)) : 0;
+  el.style.transform = `translateY(${(1 - eout(inP)) * 40 - outP * 30}px) scale(${0.96 + 0.04 * eout(inP)})`;
+  const words = el.querySelectorAll(".w"); const span = Math.min(1.1, (b - a) * .35);
+  words.forEach((w, k) => {
+    const p = eout(prog(t, a + .15 + k * span / words.length, a + .15 + k * span / words.length + .25));
+    w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 18}px)`;
+  });
+}
+
+function render(t) {
+  CAPS.forEach((_, i) => setCap(i, t));
+  $("brand").style.opacity = 1;
+
+  // ---------- worksheets (0-10.6s) ----------
+  // S1 close-up -> S2 zoom out to hero
+  const z = eio(prog(t, 3.0, 4.0));
+  const sA = lerp(1.55, 0.84, z), yA = lerp(260, 300, z), xA = lerp(150, 0, z);
+  const exit = eio(prog(t, 10.0, 10.6));
+  sheetAEl.style.transform = `translate(${xA}px, ${yA - exit * 1200}px) scale(${sA}) rotate(${lerp(-2, 0, z)}deg)`;
+  sheetAEl.style.opacity = 1 - exit;
+  const fan = back(prog(t, 4.0, 4.9));
+  $("sheetB").style.transform = `translate(${-130 * fan}px, ${300 - 30 * fan - exit * 1200}px) scale(0.78) rotate(${-11 * fan}deg)`;
+  $("sheetC").style.transform = `translate(${130 * fan}px, ${300 - 30 * fan - exit * 1200}px) scale(0.78) rotate(${11 * fan}deg)`;
+  $("sheetB").style.opacity = prog(t, 3.9, 4.2) * (1 - exit);
+  $("sheetC").style.opacity = prog(t, 3.9, 4.2) * (1 - exit);
+  // trace letter A with crayon (0.3-2.6s)
+  const tp = eio(prog(t, 0.3, 2.6));
+  pathA.style.strokeDashoffset = 1 - tp;
+  const L = pathA.getTotalLength(); const pt = pathA.getPointAtLength(tp * L);
+  // map svg point -> stage coordinates using the sheet's current box
+  const r = sheetAEl.getBoundingClientRect(); const k = r.width / 600;
+  const cx = r.left + pt.x * k, cy = r.top + pt.y * k;
+  const crayon = $("crayon");
+  const cOut = prog(t, 2.7, 3.1);
+  crayon.style.transform = `translate(${cx - 40 + cOut * 300}px, ${cy + cOut * 500}px) rotate(-28deg)`;
+  crayon.style.opacity = 1 - cOut;
+  $("ans").setAttribute("opacity", prog(t, 2.2, 2.5));
+  // laminated gloss + shine (6.2-7.4s), tags
+  $("glossA").style.opacity = prog(t, 6.1, 6.5) * (1 - exit);
+  const sh = prog(t, 6.3, 7.3);
+  $("shineA").style.opacity = sh > 0 && sh < 1 ? 1 : 0;
+  $("shineA").style.left = `${lerp(-60, 130, sh)}%`;
+  [["tag1", 4.6], ["tag2", 5.4], ["tag3", 6.3]].forEach(([id, a]) => {
+    const p = back(prog(t, a, a + .45)); const o = prog(t, a, a + .2) * (1 - prog(t, 9.6, 9.9));
+    $(id).style.opacity = o; $(id).style.transform = `scale(${0.6 + 0.4 * p})`;
+  });
+
+  // ---------- download / print / binder (10-17s) ----------
+  const dIn = eout(prog(t, 10.2, 10.6)), dOut = prog(t, 16.6, 16.9);
+  $("dl").style.opacity = dIn * (1 - prog(t, 13.8, 14.2));
+  $("dl").style.transform = `translateY(${(1 - dIn) * 60}px)`;
+  const bar = prog(t, 10.5, 12.0);
+  $("dlBar").style.width = `${eio(bar) * 100}%`;
+  $("dlStatus").textContent = bar >= 1 ? "✓ Downloaded — ready to print" : `Downloading… ${Math.round(eio(bar) * 100)}%`;
+  $("dlStatus").style.color = bar >= 1 ? "#22A699" : "#7A8599";
+  const tim = back(prog(t, 12.1, 12.5));
+  $("timer").style.opacity = prog(t, 12.1, 12.3) * (1 - prog(t, 13.8, 14.2));
+  $("timer").style.transform = `scale(${0.6 + 0.4 * tim})`;
+  // printer in, paper out, printer away
+  const pIn = eout(prog(t, 11.9, 12.4)), pAway = eio(prog(t, 14.2, 14.8));
+  $("printer").style.opacity = prog(t, 11.9, 12.2) * (1 - pAway);
+  $("printer").style.transform = `translate(${-pAway * 500}px, ${(1 - pIn) * 120 - 200 * prog(t, 13.8, 14.2)}px)`;
+  $("outPaper").style.height = `${eio(prog(t, 12.5, 14.0)) * 416}px`;
+  // binder slides in, page slides into rings
+  const bIn = eout(prog(t, 14.2, 14.9));
+  const bOut = eio(prog(t, 16.8, 17.4));
+  $("binder").style.transform = `translateX(${-bIn * 840 - bOut * 900}px) rotate(${(1 - bIn) * 6}deg)`;
+  $("binder").style.top = `${lerp(1040, 840, prog(t, 13.8, 14.2))}px`;
+  const slide = eio(prog(t, 14.9, 16.0));
+  $("binPaper").style.left = `${lerp(620, 90, slide)}px`;
+  $("binPaper").style.transform = `rotate(${(1 - slide) * 8}deg)`;
+  const ck = back(prog(t, 16.0, 16.4));
+  $("check").style.opacity = prog(t, 16.0, 16.1);
+  $("check").style.transform = `scale(${ck})`;
+
+  // ---------- shop scroll + CTA (17-23s) ----------
+  const phIn = eout(prog(t, 17.1, 17.8));
+  const dim = prog(t, 21.3, 21.7);
+  $("phone").style.top = `${lerp(1950, 760, phIn)}px`;
+  $("phone").style.opacity = 1 - 0.88 * dim;
+  $("phone").style.transform = `scale(${1 - 0.06 * dim})`;
+  const scroll = eio(prog(t, 17.9, 20.6));
+  $("grid").style.transform = `translateY(${-scroll * 1500}px)`;
+  const cp = back(prog(t, 19.9, 20.4));
+  $("coupon").style.opacity = prog(t, 19.9, 20.1) * (1 - prog(t, 21.3, 21.6));
+  $("coupon").style.transform = `scale(${0.4 + 0.6 * cp}) rotate(${(1 - cp) * -8 - 2}deg)`;
+  const bio = back(prog(t, 21.6, 22.1));
+  $("bio").style.opacity = prog(t, 21.6, 21.8);
+  $("bio").style.transform = `scale(${0.7 + 0.3 * bio})`;
+  // final caption stays to the end; pulse the bio pill
+  if (t > 22.1) $("bio").style.transform = `scale(${1 + 0.03 * Math.sin((t - 22.1) * 9)})`;
+}
+window.render = render;
+render(0);
+</script>
+</body>
+</html>

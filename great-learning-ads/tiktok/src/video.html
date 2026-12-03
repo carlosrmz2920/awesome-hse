@@ -1,0 +1,225 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Great Learning Products TikTok</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Brand palette from the Great Learning Products brief + muted note colors */
+  :root {
+    --navy: #1B2A4A; --gold: #D4A843; --cream: #F5F2ED; --char: #333333; --paper: #FFFDF9;
+    --C: #C9573F; --D: #DB8A48; --E: #D9B648; --F: #7FA36A; --G: #4F8EA6; --A: #7C6BA6; --B: #B97795;
+  }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream);
+           font-family: Jost, sans-serif; color: var(--navy); }
+  .abs { position: absolute; }
+  .serif { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 72; }
+  /* subtle paper texture: two faint gold arcs */
+  .arc { border-radius: 50%; border: 3px solid rgba(212,168,67,.25); }
+
+  /* TikTok safe zone for text: y 200-1480, x 60-920 */
+  #brand { left: 60px; top: 200px; display: flex; align-items: center; gap: 14px; font-size: 34px; }
+  #brand .spark { width: 18px; height: 18px; background: var(--gold); transform: rotate(45deg); border-radius: 4px; }
+  .cap { left: 60px; width: 860px; top: 270px; font-size: 64px; line-height: 1.12; font-weight: 600; opacity: 0; letter-spacing: -0.5px; }
+  .cap .w { display: inline-block; opacity: 0; transform: translateY(16px); margin-right: .22em; }
+  .cap em { font-style: normal; color: var(--gold); }
+
+  /* sheet music card (mirrors the product layout) */
+  #sheet { left: 70px; top: 640px; width: 940px; height: 640px; background: var(--paper); border-radius: 22px;
+           box-shadow: 0 24px 50px rgba(27,42,74,.16); opacity: 0; overflow: hidden; }
+  #sheet .rule { position: absolute; left: 40px; right: 40px; height: 2px; background: rgba(27,42,74,.10); }
+  .note { position: absolute; width: 76px; height: 76px; border-radius: 50%; color: #fff; display: grid; place-items: center;
+          font-weight: 600; font-size: 36px; transform-origin: 50% 50%; }
+  .note.half { box-shadow: inset 0 0 0 7px rgba(255,255,255,.55); }
+  .lyric { position: absolute; width: 110px; text-align: center; font-size: 27px; color: var(--char); font-weight: 500; }
+  .ring { position: absolute; width: 100px; height: 100px; border-radius: 50%; border: 5px solid var(--gold); opacity: 0; }
+  .leg { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 500; color: var(--char); }
+  .leg i { width: 26px; height: 26px; border-radius: 50%; display: inline-block; }
+
+  /* toy keyboard */
+  #kb { left: 90px; top: 1300px; width: 900px; height: 300px; opacity: 0; }
+  .wk { position: absolute; top: 0; width: 108px; height: 290px; background: #fff; border-radius: 0 0 16px 16px;
+        box-shadow: inset 0 -8px 0 rgba(27,42,74,.10), 0 6px 14px rgba(27,42,74,.15); border: 2px solid rgba(27,42,74,.15); box-sizing: border-box; }
+  .wk .cap2 { position: absolute; left: 24px; bottom: 26px; width: 56px; height: 56px; border-radius: 50%; color: #fff; font-weight: 600;
+              font-size: 28px; display: grid; place-items: center; }
+  .wk .glow { position: absolute; inset: 0; border-radius: 0 0 16px 16px; opacity: 0; }
+  .bk { position: absolute; top: 0; width: 64px; height: 175px; background: var(--navy); border-radius: 0 0 10px 10px; z-index: 2; }
+
+  /* song list cards */
+  .song { left: 120px; width: 840px; height: 92px; background: var(--paper); border-radius: 18px; display: flex; align-items: center;
+          gap: 24px; padding: 0 30px; box-sizing: border-box; box-shadow: 0 8px 20px rgba(27,42,74,.10); opacity: 0; }
+  .song .t { font-size: 36px; font-weight: 600; flex: 1; font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 36; }
+  .song .dots { display: flex; gap: 8px; }
+  .song .dots i { width: 22px; height: 22px; border-radius: 50%; display: block; }
+
+  /* PDF + printer end scene */
+  #pdf { left: 140px; top: 700px; width: 800px; height: 230px; background: #fff; border-radius: 26px; box-shadow: 0 16px 40px rgba(27,42,74,.14); opacity: 0; }
+  #steps { left: 120px; top: 980px; width: 840px; display: flex; gap: 20px; opacity: 0; }
+  #steps div { flex: 1; background: var(--navy); color: var(--cream); border-radius: 22px; padding: 26px 18px; text-align: center; font-size: 30px; font-weight: 500; }
+  #steps b { display: block; font-family: Fraunces, serif; font-variation-settings: "SOFT" 100; color: var(--gold); font-size: 54px; margin-bottom: 6px; }
+  #cta { left: 60px; width: 860px; top: 1180px; text-align: center; opacity: 0; }
+  #cta .btn { display: inline-block; background: var(--navy); color: var(--cream); font-size: 58px; font-weight: 600; border-radius: 999px;
+              padding: 26px 60px; box-shadow: 0 10px 0 rgba(212,168,67,.9); }
+  #cta .sub { margin-top: 36px; font-size: 40px; color: var(--char); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs arc" style="left:-260px;top:1450px;width:700px;height:700px"></div>
+  <div class="abs arc" style="left:760px;top:-200px;width:560px;height:560px"></div>
+
+  <div id="brand" class="abs serif"><div class="spark"></div>Great Learning Products</div>
+  <div id="cap1" class="abs cap serif"></div>
+  <div id="cap2" class="abs cap serif"></div>
+  <div id="cap3" class="abs cap serif"></div>
+  <div id="cap4" class="abs cap serif"></div>
+
+  <!-- sheet music -->
+  <div id="sheet" class="abs">
+    <div class="abs serif" style="left:44px;top:36px;font-size:44px;font-weight:600">Twinkle, Twinkle, Little Star</div>
+    <div class="abs" style="left:46px;top:100px;font-size:26px;font-weight:500;color:var(--gold);letter-spacing:1px">FOR COLOR-CODED BELLS &amp; PIANO</div>
+    <div class="abs" style="right:44px;top:44px;font-size:24px;color:var(--char);text-align:right;line-height:1.5">C Major • Gently<br><b style="font-size:30px">4/4</b></div>
+    <div class="rule" style="top:240px"></div><div class="rule" style="top:420px"></div>
+    <div id="notes"></div>
+    <div class="abs" style="left:44px;top:520px;display:flex;gap:22px;align-items:center" id="legend">
+      <div style="font-size:22px;font-weight:600;margin-right:6px">Note Colors</div></div>
+    <div class="abs" style="left:44px;top:580px;font-size:20px;color:#7a7a7a">C Major • 4/4 Time • Range C4–A4 • Skills: repeated phrases • melodic contour</div>
+  </div>
+
+  <!-- keyboard -->
+  <div id="kb" class="abs"></div>
+
+  <!-- song list -->
+  <div id="songs"></div>
+
+  <!-- end scene -->
+  <div id="pdf" class="abs">
+    <div class="abs" style="left:34px;top:34px;width:120px;height:160px;border-radius:16px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:40px;font-weight:700">PDF</div>
+    <div class="abs serif" style="left:186px;top:40px;font-size:40px;font-weight:600">Color-Coded Song Sheets</div>
+    <div class="abs" id="pdfStatus" style="left:188px;top:100px;font-size:30px;color:#7a7a7a">Downloading…</div>
+    <div class="abs" style="left:188px;right:40px;top:160px;height:22px;border-radius:999px;background:#EEE9E0;overflow:hidden"><div id="pdfBar" style="height:100%;width:0;background:var(--gold)"></div></div>
+  </div>
+  <div id="steps" class="abs"><div><b>1</b>Download</div><div><b>2</b>Print at home</div><div><b>3</b>Play today</div></div>
+  <div id="cta" class="abs"><div class="btn">Shop on Etsy · link in bio</div><div class="sub">Great Learning Products</div></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eout = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+
+const CAPS = [
+  ["Turn the toy piano they already have into <em>real music lessons.</em>", 0, 3.2],
+  ["Match the color. Play the note. <em>That's it.</em>", 3.2, 11.6],
+  ["Nursery-rhyme favorites, all color-coded for <em>little hands</em> to play on their own.", 11.6, 16.2],
+  ["Instant PDF download. Print at home. <em>Play today.</em>", 16.2, 22],
+];
+CAPS.forEach(([html], i) => {
+  const el = $("cap" + (i + 1)), tmp = document.createElement("div"); tmp.innerHTML = html; const out = [];
+  tmp.childNodes.forEach(n => n.textContent.split(/\s+/).filter(Boolean).forEach(w =>
+    out.push(n.nodeType === 3 ? `<span class="w">${w}</span>` : `<em class="w">${w}</em>`)));
+  el.innerHTML = out.join("");
+});
+
+// Twinkle, Twinkle: notes, lyrics and timing (quarter = 0.5s from t0)
+const T0 = 3.6;
+const MEL = [["C","Twin-",0],["C","kle",.5],["G","twin-",1],["G","kle",1.5],["A","lit-",2],["A","tle",2.5],["G","star,",3,1],
+             ["F","How",4],["F","I",4.5],["E","won-",5],["E","der",5.5],["D","what",6],["D","you",6.5],["C","are.",7,1]];
+const notesEl = $("notes");
+MEL.forEach(([n, lyr, , half], i) => {
+  const row = i < 7 ? 0 : 1, col = i % 7, x = 70 + col * 124, y = row ? 330 : 150;
+  notesEl.insertAdjacentHTML("beforeend",
+    `<div class="ring" id="ring${i}" style="left:${x - 12}px;top:${y - 12}px"></div>
+     <div class="note${half ? ' half' : ''}" id="n${i}" style="left:${x}px;top:${y}px;background:var(--${n})">${n}</div>
+     <div class="lyric" style="left:${x - 17}px;top:${y + 84}px">${lyr}</div>`);
+});
+$("legend").insertAdjacentHTML("beforeend", [["C","Do"],["D","Re"],["E","Mi"],["F","Fa"],["G","Sol"],["A","La"]]
+  .map(([n, s]) => `<div class="leg"><i style="background:var(--${n})"></i>${n} ${s}</div>`).join(""));
+
+// keyboard C D E F G A B C
+const KEYS = ["C","D","E","F","G","A","B","C"];
+const kb = $("kb");
+KEYS.forEach((k, i) => kb.insertAdjacentHTML("beforeend",
+  `<div class="wk" id="k${i}" style="left:${i * 112}px"><div class="glow" id="g${i}" style="background:var(--${k})"></div>
+   <div class="cap2" style="background:var(--${k})">${k}</div></div>`));
+[0,1,3,4,5].forEach(i => kb.insertAdjacentHTML("beforeend", `<div class="bk" style="left:${i * 112 + 78}px"></div>`));
+
+// song list (titles from the product file)
+const SONGS = [["Twinkle, Twinkle, Little Star","CGAGFEDC"],["Mary Had a Little Lamb","EDCDEEE"],["Hot Cross Buns","EDCEDC"],
+  ["Row, Row, Row Your Boat","CCCDEEDE"],["Old MacDonald Had a Farm","GGGDEED"],["Itsy Bitsy Spider","GCCCDEE"],
+  ["Jingle Bells","EEEEEEEGCDE"],["Ode to Joy","EEFGGFED"]];
+$("songs").innerHTML = SONGS.map(([t, notes], i) =>
+  `<div class="abs song" id="s${i}" style="top:${640 + i * 108}px"><div class="t">${t}</div>
+   <div class="dots">${[...notes].slice(0, 6).map(n => `<i style="background:var(--${n})"></i>`).join("")}</div></div>`).join("");
+
+// which key index plays which note (melody uses C..A in the low octave)
+const KIDX = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+const ARP = ["C","D","E","F","G","A"].map((n, i) => [n, 0.45 + i * 0.3]);   // intro sparkle
+
+function setCap(i, t) {
+  const [, a, b] = CAPS[i], el = $("cap" + (i + 1));
+  const inP = prog(t, a, a + .35), outP = prog(t, b - .25, b);
+  el.style.opacity = (t >= a && t < b) ? inP * (1 - outP) : 0;
+  el.style.transform = `translateY(${(1 - eout(inP)) * 30 - outP * 20}px)`;
+  const ws = el.querySelectorAll(".w"), span = Math.min(1.0, (b - a) * .3);
+  ws.forEach((w, k) => { const s = a + .1 + k * span / ws.length, p = eout(prog(t, s, s + .25));
+    w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 16}px)`; });
+}
+
+function pressAmount(t, start) { if (t < start) return 0; const d = t - start; return d < .06 ? d / .06 : Math.max(0, 1 - (d - .06) / .35); }
+
+function render(t) {
+  CAPS.forEach((_, i) => setCap(i, t));
+  // keyboard visible 0-11.6 (big & centered during intro, then below the sheet)
+  const kIn = eout(prog(t, 0.0, 0.4)), kOut = eio(prog(t, 11.3, 11.8));
+  const intro = 1 - eio(prog(t, 3.0, 3.7));
+  kb.style.opacity = kIn * (1 - kOut);
+  kb.style.transform = `translateY(${intro * -520 + kOut * 500}px) scale(${1 + 0.18 * intro})`;
+  const press = new Array(8).fill(0);
+  ARP.forEach(([n, s]) => { press[KIDX[n]] = Math.max(press[KIDX[n]], pressAmount(t, s)); });
+  MEL.forEach(([n, , b]) => { press[KIDX[n]] = Math.max(press[KIDX[n]], pressAmount(t, T0 + b)); });
+  press.forEach((p, i) => { $("k" + i).style.transform = `translateY(${p * 10}px)`; $("g" + i).style.opacity = p * .55; });
+
+  // sheet 3.3-11.6
+  const sIn = eout(prog(t, 3.2, 3.7)), sOut = eio(prog(t, 11.3, 11.8));
+  $("sheet").style.opacity = sIn * (1 - sOut);
+  $("sheet").style.transform = `translateY(${(1 - sIn) * 80 - sOut * 300}px)`;
+  MEL.forEach(([, , b, half], i) => {
+    const s = T0 + b, dur = half ? 1 : .5, on = t >= s && t < s + dur;
+    const bump = back(prog(t, s, s + .18)) * (1 - prog(t, s + dur - .12, s + dur));
+    $("n" + i).style.transform = `scale(${1 + 0.22 * (on ? bump : 0)})`;
+    $("ring" + i).style.opacity = on ? 1 : 0;
+    $("n" + i).style.opacity = t < s - .01 && t > 3.3 ? 0.55 : 1;   // upcoming notes slightly muted
+  });
+
+  // songs 11.7-16.2
+  SONGS.forEach((_, i) => {
+    const a = 11.8 + i * 0.22, p = back(prog(t, a, a + .4)), out = eio(prog(t, 15.9, 16.3));
+    $("s" + i).style.opacity = prog(t, a, a + .15) * (1 - out);
+    $("s" + i).style.transform = `translateX(${(1 - p) * 120}px) translateY(${-out * 200}px)`;
+  });
+
+  // end 16.3-22
+  const pIn = eout(prog(t, 16.4, 16.8));
+  $("pdf").style.opacity = pIn; $("pdf").style.transform = `translateY(${(1 - pIn) * 60}px)`;
+  const bar = prog(t, 16.6, 17.8);
+  $("pdfBar").style.width = `${eio(bar) * 100}%`;
+  $("pdfStatus").textContent = bar >= 1 ? "✓ Ready to print" : `Downloading… ${Math.round(eio(bar) * 100)}%`;
+  $("pdfStatus").style.color = bar >= 1 ? css("F") : "#7a7a7a";
+  const st = eout(prog(t, 18.0, 18.5));
+  $("steps").style.opacity = st; $("steps").style.transform = `translateY(${(1 - st) * 50}px)`;
+  const c = back(prog(t, 19.0, 19.5));
+  $("cta").style.opacity = prog(t, 19.0, 19.2);
+  $("cta").style.transform = `scale(${0.7 + 0.3 * c})` + (t > 19.6 ? ` scale(${1 + 0.025 * Math.sin((t - 19.6) * 8)})` : "");
+}
+window.render = render;
+window.TIMELINE = { T0, MEL, ARP };
+render(0);
+</script>
+</body>
+</html>
